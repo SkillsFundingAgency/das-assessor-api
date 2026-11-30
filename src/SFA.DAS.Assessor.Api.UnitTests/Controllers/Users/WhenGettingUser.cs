@@ -40,7 +40,7 @@ namespace SFA.DAS.Assessor.Api.UnitTests.Controllers.Users
 
         [Test, MoqAutoData]
         public async Task And_ValidationFails_Then_ReturnBadRequestWithErrors
-            (string govUkIdentifier,
+            (string dfeSignInUserId,
             [Frozen] Mock<IMediator> mediator,
             ValidationException validationException,
             [Greedy] UsersController controller)
@@ -51,7 +51,7 @@ namespace SFA.DAS.Assessor.Api.UnitTests.Controllers.Users
                 .Throws(validationException);
 
             // Act
-            var result = await controller.GetUser(govUkIdentifier);
+            var result = await controller.GetUser(dfeSignInUserId);
 
             // Assert
             result.Should().BeOfType<BadRequestObjectResult>().Which.Value.Should().BeEquivalentTo(new { errors = validationException.Errors });
@@ -59,7 +59,7 @@ namespace SFA.DAS.Assessor.Api.UnitTests.Controllers.Users
 
         [Test, MoqAutoData]
         public async Task And_MediatorCommandIsUnsuccessful_Then_Return500Result(
-            string govUkIdentifier,
+            string dfeSignInUserId,
             [Frozen] Mock<IMediator> mediator,
             [Greedy] UsersController controller)
         {
@@ -69,7 +69,7 @@ namespace SFA.DAS.Assessor.Api.UnitTests.Controllers.Users
                 .Throws(new Exception());
 
             // Act
-            var result = await controller.GetUser(govUkIdentifier);
+            var result = await controller.GetUser(dfeSignInUserId);
 
             // Assert
             var statusCodeResult = result as StatusCodeResult;

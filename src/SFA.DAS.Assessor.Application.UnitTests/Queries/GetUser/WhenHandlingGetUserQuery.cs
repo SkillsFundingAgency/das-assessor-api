@@ -22,17 +22,17 @@ namespace SFA.DAS.Assessor.Application.UnitTests.Queries
     {
         [Test, AutoMoqData]
         public async Task And_User_IsFound_ByDfeSignInUserId_ThenUserIsReturned(
-            string govUkIdentifier,
+            string dfeSignInUserId,
             [Frozen(Matching.ImplementedInterfaces)] AssessorDataContext context)
         {
             // Arrange
             var userId = Guid.NewGuid();
 
             var createdAt = DateTime.UtcNow;
-            context.Add(new User { Id = userId, DfeSignInUserId = govUkIdentifier, EmailAddress = "test@test.com", CreatedAt = createdAt });
+            context.Add(new User { Id = userId, DfeSignInUserId = dfeSignInUserId, EmailAddress = "test@test.com", CreatedAt = createdAt });
             await context.SaveChangesAsync();
 
-            var query = new GetUserQuery() { DfeSignInUserId = govUkIdentifier };
+            var query = new GetUserQuery() { DfeSignInUserId = dfeSignInUserId };
             var handler = new GetUserQueryHandler(new UserEntityContext(context));
 
             // Act
@@ -44,7 +44,7 @@ namespace SFA.DAS.Assessor.Application.UnitTests.Queries
                 User = new Domain.Models.User
                 {
                     Id = userId,
-                    DfeSignInUserId = govUkIdentifier,
+                    DfeSignInUserId = dfeSignInUserId,
                     EmailAddress = "test@test.com",
                     CreatedAt = createdAt
                 }
@@ -70,10 +70,10 @@ namespace SFA.DAS.Assessor.Application.UnitTests.Queries
 
         [TestCase(null)]
         [TestCase("")]
-        public async Task And_GetUserQueryValidator_Throws_When_DfeSignInUserId_IsNull(string govUkIdentifier)
+        public async Task And_GetUserQueryValidator_Throws_When_DfeSignInUserId_IsNull(string dfeSignInUserId)
         {
             var validator = new GetUserQueryValidator();
-            var query = new GetUserQuery { DfeSignInUserId = govUkIdentifier };
+            var query = new GetUserQuery { DfeSignInUserId = dfeSignInUserId };
 
             var result = await validator.ValidateAsync(query);
 

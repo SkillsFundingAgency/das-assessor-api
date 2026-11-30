@@ -10,7 +10,6 @@ namespace SFA.DAS.Assessor.Domain.Models
         public string? PhoneNumber { get; set; }
         public DateTime? LastLoginAt { get; set; }
         public DateTime CreatedAt { get; set; }
-        public bool IsLocked { get; set; }
 
         public static implicit operator User?(Entities.User? source)
         {
@@ -26,8 +25,7 @@ namespace SFA.DAS.Assessor.Domain.Models
                 EmailAddress = source.EmailAddress,
                 CreatedAt = source.CreatedAt,
                 PhoneNumber = source.PhoneNumber,
-                LastLoginAt = source.LastLoginAt,
-                IsLocked = source.IsLocked
+                LastLoginAt = source.LastLoginAt
             };
         }
     }

@@ -13,7 +13,6 @@ BEGIN
         [EmailAddress],
         [PhoneNumber],
         [LastLoginAt],
-        [IsLocked],
         [CreatedAt],
         [Action],
         [ActionedAt]
@@ -24,7 +23,6 @@ BEGIN
         i.[EmailAddress],
         i.[PhoneNumber],
         i.[LastLoginAt],
-        i.[IsLocked],
         i.[CreatedAt],
         'Created',
         SYSUTCDATETIME()
@@ -40,7 +38,6 @@ BEGIN
         [EmailAddress],
         [PhoneNumber],
         [LastLoginAt],
-        [IsLocked],
         [CreatedAt],
         [Action],
         [ActionedAt]
@@ -51,7 +48,6 @@ BEGIN
         i.[EmailAddress],
         i.[PhoneNumber],
         i.[LastLoginAt],
-        i.[IsLocked],
         i.[CreatedAt],
         'Updated',
         SYSUTCDATETIME()
@@ -66,7 +62,6 @@ BEGIN
         [EmailAddress],
         [PhoneNumber],
         [LastLoginAt],
-        [IsLocked],
         [CreatedAt],
         [Action],
         [ActionedAt]
@@ -77,7 +72,6 @@ BEGIN
         d.[EmailAddress],
         d.[PhoneNumber],
         d.[LastLoginAt],
-        d.[IsLocked],
         d.[CreatedAt],
         'Deleted',
         SYSUTCDATETIME()

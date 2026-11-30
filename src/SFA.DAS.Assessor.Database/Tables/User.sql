@@ -5,7 +5,6 @@
     [EmailAddress] NVARCHAR(256) NOT NULL,
     [PhoneNumber] VARCHAR(20) NULL,
     [LastLoginAt] DATETIME2 NULL,
-    [IsLocked] BIT NOT NULL CONSTRAINT [DF_User_IsLocked] DEFAULT (0),
     [CreatedAt] DATETIME2 NOT NULL CONSTRAINT [DF_User_CreatedAt] DEFAULT SYSUTCDATETIME()
 )
 GO

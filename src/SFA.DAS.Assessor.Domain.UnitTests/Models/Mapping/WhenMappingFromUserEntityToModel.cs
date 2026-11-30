@@ -19,7 +19,6 @@ namespace SFA.DAS.Assessor.Domain.UnitTests.Models
             result!.EmailAddress.Should().Be(source.EmailAddress);
             result!.PhoneNumber.Should().Be(source.PhoneNumber);
             result!.LastLoginAt.Should().Be(source.LastLoginAt);
-            result!.IsLocked.Should().Be(source.IsLocked);
         }
     }
 }

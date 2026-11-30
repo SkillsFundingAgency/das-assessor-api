@@ -10,6 +10,5 @@ namespace SFA.DAS.Assessor.Domain.Entities
         public DateTime CreatedAt { get; set; }
         public string? PhoneNumber { get; set; }
         public DateTime? LastLoginAt { get; set; }
-        public bool IsLocked { get; set; }
     }
 }

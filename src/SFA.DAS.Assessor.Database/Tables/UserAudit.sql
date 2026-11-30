@@ -6,7 +6,6 @@
     [EmailAddress] NVARCHAR(256) NULL,
     [PhoneNumber] VARCHAR(20) NULL,
     [LastLoginAt] DATETIME2 NULL,
-    [IsLocked] BIT NULL,
     [CreatedAt] DATETIME2 NULL,
     [Action] VARCHAR(10) NOT NULL,
     [ActionedAt] DATETIME2 NOT NULL,

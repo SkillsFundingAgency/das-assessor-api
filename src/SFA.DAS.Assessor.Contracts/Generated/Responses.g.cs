@@ -72,9 +72,6 @@ namespace SFA.DAS.Assessor.Contracts.ApiResponses
         [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTime CreatedAt { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("isLocked")]
-        public bool IsLocked { get; set; } = default!;
-
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.2.0.0 (NJsonSchema v11.1.0.0 (Newtonsoft.Json v13.0.0.0))")]

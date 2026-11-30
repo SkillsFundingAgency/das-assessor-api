@@ -15,7 +15,6 @@ namespace SFA.DAS.Assessor.Domain.UnitTests.Entities.Mapping
             var email = "test@example.com";
             var phone = "0123456789";
             var lastLogin = DateTime.UtcNow;
-            var isLocked = true;
 
             var user = new User
             {
@@ -23,15 +22,13 @@ namespace SFA.DAS.Assessor.Domain.UnitTests.Entities.Mapping
                 DfeSignInUserId = dfeSignInUserId,
                 EmailAddress = email,
                 PhoneNumber = phone,
-                LastLoginAt = lastLogin,
-                IsLocked = isLocked
+                LastLoginAt = lastLogin
             };
 
             user.Id.Should().Be(id);
             user.EmailAddress.Should().Be(email);
             user.PhoneNumber.Should().Be(phone);
             user.LastLoginAt.Should().Be(lastLogin);
-            user.IsLocked.Should().BeTrue();
         }
     }
 }

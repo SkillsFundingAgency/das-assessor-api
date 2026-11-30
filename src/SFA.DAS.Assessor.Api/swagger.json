@@ -220,9 +220,6 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
-          },
-          "isLocked": {
-            "type": "boolean"
           }
         },
         "additionalProperties": false
