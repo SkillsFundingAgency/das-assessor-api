@@ -40,4 +40,4 @@ jobs:
     displayName: Publish Build Artifact
     inputs:
       targetPath: $(build.artifactstagingdirectory)/publish
-      artifactName: ${{ parameters.SolutionBaseName }}
+      artifactName: ${{ parameters.SolutionBaseName }}.Api
