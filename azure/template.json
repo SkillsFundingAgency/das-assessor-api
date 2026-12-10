@@ -259,7 +259,7 @@
         {
             "condition": "[contains(createArray('TEST', 'TEST2'), toUpper(parameters('environmentName')))]",
             "apiVersion": "2020-06-01",
-            "name": "[concat(variables('databaseName'), '-', parameters('utcValue'))]",
+            "name": "[concat(parameters('databaseName'), '-', parameters('utcValue'))]",
             "type": "Microsoft.Resources/deployments",
             "resourceGroup": "[parameters('sharedEnvResourceGroup')]",
             "properties": {
@@ -308,7 +308,7 @@
         },
         "DatabaseName": {
             "type": "string",
-            "value": "[variables('databaseName')]"
+            "value": "[parameters('databaseName')]"
         }
     }
 }
