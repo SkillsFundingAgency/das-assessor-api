@@ -57,6 +57,9 @@
             "defaultValue": "",
             "type": "string"
         },
+        "databaseName": {
+            "type": "string"
+        },
         "databaseSkuName": {
             "type": "string",
             "defaultValue": "S0"
@@ -89,7 +92,6 @@
         "resourceNamePrefix": "[toLower(concat('das-', parameters('resourceEnvironmentName'),'-', parameters('serviceName')))]",
         "resourceGroupName": "[concat(variables('resourceNamePrefix'), '-rg')]",
         "appServiceName": "[concat(variables('resourceNamePrefix'), '-as')]",
-        "databaseName": "[concat(replace(variables('resourceNamePrefix'), 'api', ''), '-db')]",
         "privateLinkScopeName": "[toLower(concat('das-', parameters('resourceEnvironmentName'),'-shared-ampls'))]",
         "configNames": "SFA.DAS.Assessor.Api"
     },
@@ -268,7 +270,7 @@
                 },
                 "parameters": {
                     "databaseName": {
-                        "value": "[variables('databaseName')]"
+                        "value": "[parameters('databaseName')]"
                     },
                     "sqlServerName": {
                         "value": "[parameters('sharedSQLServerName')]"
